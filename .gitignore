@@ -1,0 +1,7 @@
+# claude code / local preview config
+.claude/
+
+# os junk
+.DS_Store
+Thumbs.db
+desktop.ini

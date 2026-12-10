@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huy (Billy) Huynh</title>
+  <meta name="description" content="Huy (Billy) Huynh: CS student at Truman State working on backend, infrastructure, systems, and cloud.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <header id="top">
+    <h1>Huy (Billy) Huynh</h1>
+    <p class="tagline">cs @ truman state &middot; backend, infra, systems, cloud</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#about">about</a> &middot;
+      <a href="#experience">experience</a> &middot;
+      <a href="#projects">projects</a> &middot;
+      <a href="#activities">activities</a> &middot;
+      <a href="#interests">stack</a>
+    </nav>
+  </header>
+
+  <!-- about + contact -->
+  <section id="about">
+    <h2>About</h2>
+    <p>Hi, I'm Huy, or you can call me Billy. I'm a first-gen computer science student at Truman State University, and I like working on infrastructure, systems, and the networks in between.</p>
+    <p>I've interned at ATPCO, Purdue, and two YC startups. In summer 2027 I have an offer to join Stripe as a software engineer intern.</p>
+
+    <ul class="list">
+      <li>
+        <div class="row"><h3>Truman State University</h3><span class="when">Aug 2025 &ndash; May 2029</span></div>
+        <div class="sub">b.s. computer science &middot; minor in data science</div>
+        <div class="sub">gpa 3.9 / 4.0 &middot; sat 1510 / 1600</div>
+        <div class="sub">presidential honorary scholarship (80% tuition)</div>
+      </li>
+    </ul>
+
+    <p class="label">Contact</p>
+    <dl class="kv">
+      <dt>email</dt>
+      <dd><a href="mailto:billyhuynhswe@gmail.com">billyhuynhswe@gmail.com</a></dd>
+      <dt>linkedin</dt>
+      <dd><a href="https://www.linkedin.com/in/hbhuy" target="_blank" rel="noopener">linkedin.com/in/hbhuy</a></dd>
+      <dt>github</dt>
+      <dd><a href="https://github.com/baohuy1303" target="_blank" rel="noopener">github.com/baohuy1303</a></dd>
+      <!-- drop resume.pdf next to this file, then uncomment:
+      <dt>resume</dt>
+      <dd><a href="resume.pdf">resume.pdf</a></dd>
+      -->
+    </dl>
+
+    <p class="more"><a href="about.html">&rarr; more about me</a></p>
+  </section>
+
+  <!-- experience: top 5 -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="list">
+      <li>
+        <div class="row"><h3>Stripe</h3><span class="when">Summer 2027</span></div>
+        <div class="sub">software engineer intern (offer)</div>
+      </li>
+      <li>
+        <div class="row"><h3>ATPCO</h3><span class="when">Aug 2026 &ndash; Nov 2026</span></div>
+        <div class="sub">cloud engineer intern &middot; linux package registry on aws</div>
+      </li>
+      <li>
+        <div class="row"><h3>Purdue University</h3><span class="when">May 2026 &ndash; Aug 2026</span></div>
+        <div class="sub">undergraduate researcher &middot; math optimization, c++ simulator</div>
+      </li>
+      <li>
+        <div class="row"><h3>Magic Hour (YC W24)</h3><span class="when">Feb 2026 &ndash; May 2026</span></div>
+        <div class="sub">software engineer intern &middot; agentic workflows, rag</div>
+      </li>
+      <li>
+        <div class="row"><h3>NaNi Kids Futsal</h3><span class="when">Jun 2025 &ndash; Jan 2026</span></div>
+        <div class="sub">software engineer intern &middot; spring boot, aws</div>
+      </li>
+    </ul>
+    <p class="more"><a href="experience.html">&rarr; full experience: every role with bullets, tech stack &amp; location</a></p>
+  </section>
+
+  <!-- projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul class="list">
+      <li>
+        <div class="row"><h3>Market Data Engine</h3><span class="when">c++20</span></div>
+        <div class="sub">parses 294M nasdaq itch messages at 113M msgs/sec, streamed over udp multicast</div>
+        <p class="links"><a href="https://github.com/baohuy1303/market-data-engine" target="_blank" rel="noopener">source</a></p>
+      </li>
+      <li>
+        <div class="row"><h3>Real-time AI Telemetry @ <a href="https://hemut.com/" target="_blank" rel="noopener">Hemut (YC X25)</a></h3><span class="when">go</span></div>
+        <div class="sub">real-time go + kafka on kubernetes &middot; 15k+ events/sec at 58ms p99</div>
+      </li>
+      <li>
+        <div class="row"><h3>Kubernetes Minikube</h3><span class="when">open source</span></div>
+        <div class="sub">fixed a 6-hour ci stall across 70 workflows (31.9k stars)</div>
+        <p class="links"><a href="https://github.com/kubernetes/minikube" target="_blank" rel="noopener">repo</a></p>
+      </li>
+      <li>
+        <div class="row"><h3>Docere</h3><span class="when">founding eng</span></div>
+        <div class="sub">ai tutor built with friends, inside school lms platforms &middot; 21,000+ users</div>
+        <p class="links"><a href="https://docere.app" target="_blank" rel="noopener">docere.app</a></p>
+      </li>
+      <li>
+        <div class="row"><h3>TA Office Hours Queue</h3><span class="when">c# / azure</span></div>
+        <div class="sub">real-time queue for 110+ students across 3 courses</div>
+        <p class="links"><a href="https://ohq.hbhuy.me" target="_blank" rel="noopener">ohq.hbhuy.me</a> &middot; <a href="https://github.com/baohuy1303/office-hour-queue-public" target="_blank" rel="noopener">source</a></p>
+      </li>
+    </ul>
+    <p class="more"><a href="projects.html">&rarr; all projects, with details, tech stack &amp; links</a></p>
+  </section>
+
+  <!-- activities + awards (no detail page yet), newest first -->
+  <section id="activities">
+    <h2>Activities</h2>
+    <ul class="tiles">
+      <li>
+        <span class="when">Fall 2026</span>
+        <h3>Teaching Assistant, CS315</h3>
+        <div class="sub">paid ta &middot; a sophomore teaching a junior-level course</div>
+      </li>
+      <li>
+        <span class="when">Fall 2026</span>
+        <h3>AI Studio Fellow, MathWorks</h3>
+      </li>
+      <li>
+        <span class="when">Aug 2026</span>
+        <h3>Akuna Capital Quant Trading Challenge</h3>
+        <div class="sub">invited &middot; market-making bot in 7 days</div>
+      </li>
+      <li>
+        <span class="when">Summer 2026</span>
+        <h3>YC Startup School</h3>
+        <div class="sub">$30,000+ in credits</div>
+      </li>
+      <li>
+        <span class="when">Jun 2026 &ndash; now</span>
+        <h3>ColorStack</h3>
+        <div class="sub">member</div>
+      </li>
+      <li>
+        <span class="when">2026</span>
+        <h3>AI/ML Fellow, Break Through Tech</h3>
+        <div class="sub">cornell tech &middot; 1 of 1,000 nationwide</div>
+      </li>
+      <li>
+        <span class="when">Nov 2025 &ndash; Oct 2026</span>
+        <h3>Webmaster, ACM</h3>
+        <div class="sub">truman state</div>
+      </li>
+      <li>
+        <span class="when">Aug 2025 &ndash; now</span>
+        <h3>Tech Lead, Google Developer Group</h3>
+        <div class="sub">truman state</div>
+      </li>
+      <li>
+        <span class="when">2019 &ndash; 2022</span>
+        <h3>Game Dev YouTube Channel</h3>
+        <div class="sub">unity &amp; c# tutorials &middot; 88K+ views, 700+ subs</div>
+      </li>
+    </ul>
+
+    <p class="label">Awards</p>
+    <ul class="bullets awards">
+      <li>Winner ($1,400), <a href="projects.html#trustudy">Boeing TruHacks</a></li>
+      <li>Winner, ACM x CCE Hackathon</li>
+      <li>1st Place, Regional Math Olympiad</li>
+      <li>1st Place, Regional Informatics Olympiad</li>
+      <li>1st Place, Regional Debate</li>
+      <li>3rd Place, Regional Science &amp; Engineering Fair</li>
+      <li>Varsity Soccer (1st) &amp; Volleyball (2nd)</li>
+    </ul>
+  </section>
+
+  <!-- interests + tech stack -->
+  <section id="interests">
+    <h2>Interests &amp; Stack</h2>
+    <p>Infrastructure &amp; systems, backend, cloud &amp; networking, low-level, security, and AI.</p>
+    <dl class="kv">
+      <dt>languages</dt>
+      <dd>Go, Python, Java, C++, C#</dd>
+      <dt>infra &amp; cloud</dt>
+      <dd>Linux, Docker, Kubernetes, Helm, AWS, Azure, Terraform, CloudFormation, GitHub Actions</dd>
+      <dt>technologies</dt>
+      <dd>Spring Boot, FastAPI, ASP.NET Core, Node.js, PostgreSQL, Redis, Kafka, MongoDB</dd>
+      <dt>ai / ml</dt>
+      <dd>LangChain, LangGraph, PyTorch, ChromaDB, Qdrant, RAG, MCP</dd>
+    </dl>
+  </section>
+
+  <!-- blog: hidden until there's a real post. remove the comment markers to bring it back.
+  <section id="blog">
+    <h2>Blog</h2>
+    <ul class="list">
+      <li>
+        <div class="row"><h3><a href="blog/hello-world.html">hello, world</a></h3><span class="when">Dec 2026</span></div>
+      </li>
+      <li>
+        <div class="row"><h3>notes from parsing 294M market data messages<span class="soon">soon</span></h3></div>
+      </li>
+      <li>
+        <div class="row"><h3>a homelab with zero open ports<span class="soon">soon</span></h3></div>
+      </li>
+    </ul>
+    <p class="more"><a href="blog.html">&rarr; all posts</a></p>
+  </section>
+  -->
+
+  <footer>
+    <p><a href="mailto:billyhuynhswe@gmail.com">billyhuynhswe@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/hbhuy" target="_blank" rel="noopener">linkedin</a> &middot; <a href="https://github.com/baohuy1303" target="_blank" rel="noopener">github</a></p>
+    <p>&copy; 2026 Huy Huynh &middot; plain html</p>
+    <p>last updated dec 2026</p>
+  </footer>
+
+</main>
+
+<!-- floating back-to-top: shows up after the first screen, css only -->
+<div class="fab-track"><a class="fab" href="#top">&uarr; top</a></div>
+</body>
+</html>

@@ -1,0 +1,305 @@
+/* plain & retro: one centered column that reads like scrolling on a phone */
+
+:root {
+  --bg: #fbfaf5;
+  --fg: #1c1c1c;
+  --muted: #6e6a62;
+  --rule: #d4cfc2;
+  --link: #0000ee;
+  --visited: #551a8b;
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.6 var(--serif);
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 3rem;
+}
+
+/* links: classic blue/purple, inverted on hover */
+a { color: var(--link); text-underline-offset: 2px; }
+a:visited { color: var(--visited); }
+a:hover,
+a:focus-visible {
+  background: var(--link);
+  color: #fff;
+  text-decoration: none;
+  outline: none;
+}
+
+p { margin: 0 0 1rem; }
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 0 0 .35rem;
+}
+
+/* small mono section labels */
+h2 {
+  font: 600 .72rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.tagline {
+  font: .85rem/1.5 var(--mono);
+  color: var(--muted);
+  margin: 0 0 2rem;
+}
+
+/* home page section links, under the name */
+header .tagline { margin-bottom: .6rem; }
+.toc {
+  font: .85rem/1.7 var(--mono);
+  color: var(--muted);
+  margin: 0 0 2.25rem;
+}
+
+/* jump links land with a little breathing room */
+section[id] { scroll-margin-top: 1.25rem; }
+#top { scroll-margin-top: 4rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* floating back-to-top. the track starts below the first screen, so the
+   button only slides into view once you've scrolled down; then it sticks. */
+body { position: relative; }
+.fab-track {
+  position: absolute;
+  top: 120vh;
+  bottom: 0;
+  right: 1rem;
+  pointer-events: none;
+}
+.fab {
+  position: sticky;
+  top: calc(100vh - 3.25rem);
+  top: calc(100dvh - 3.25rem);
+  display: block;
+  pointer-events: auto;
+  z-index: 10;
+  font: .8rem/1 var(--mono);
+  padding: .45rem .6rem;
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  text-decoration: none;
+}
+.fab:visited { color: var(--link); }
+.fab:hover,
+.fab:focus-visible { color: #fff; background: var(--link); }
+
+/* sections are separated by a dashed rule */
+section { margin: 0; }
+section + section {
+  border-top: 1px dashed var(--rule);
+  margin-top: 2.25rem;
+  padding-top: 2.25rem;
+}
+
+.label {
+  font: 600 .72rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--muted);
+  margin: 1.75rem 0 .75rem;
+}
+
+/* title left, date right */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1rem;
+}
+
+.when {
+  font: .78rem/1.5 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* detail lines that belong to the entry above them */
+.sub {
+  font-size: .84rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* compact lists on the home page */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.list > li { padding: .6rem 0; }
+.list > li + li { border-top: 1px dotted var(--rule); }
+.list > li:first-child { padding-top: 0; }
+
+/* compact tiles, two per row (activities, awards) */
+.tiles {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+}
+.tiles > li {
+  border: 1px solid var(--rule);
+  background: #fff;
+  padding: .5rem .65rem .55rem;
+}
+.tiles .when {
+  display: block;
+  font-size: .7rem;
+}
+.tiles h3 {
+  font-size: .9rem;
+  line-height: 1.35;
+}
+.tiles .sub {
+  font-size: .8rem;
+  line-height: 1.4;
+  margin-top: .15rem;
+}
+
+/* short awards list */
+.awards { margin: 0; }
+
+/* key / value pairs (contact, stack) */
+.kv {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: .35rem 1rem;
+  margin: 0;
+}
+.kv dt {
+  font: .78rem/1.9 var(--mono);
+  color: var(--muted);
+}
+.kv dd { margin: 0; }
+
+/* "read more" links */
+.more {
+  font: .85rem/1.5 var(--mono);
+  margin: 1.25rem 0 0;
+}
+
+/* detail pages */
+.crumbs {
+  font: .85rem/1.5 var(--mono);
+  color: var(--muted);
+  margin: 0 0 2.5rem;
+}
+
+.entry { padding: 1.25rem 0; }
+.entry + .entry { border-top: 1px dotted var(--rule); }
+.entry:first-of-type { padding-top: 0; }
+
+.bullets {
+  margin: .6rem 0 .5rem;
+  padding-left: 1.1rem;
+  list-style-type: "- ";
+}
+.bullets li { margin: .3rem 0; }
+
+.stack {
+  font: .78rem/1.6 var(--mono);
+  color: var(--muted);
+  margin: .5rem 0 0;
+}
+
+.links {
+  font: .85rem/1.5 var(--mono);
+  margin: .5rem 0 0;
+}
+.list .links {
+  font-size: .78rem;
+  margin-top: .15rem;
+}
+
+/* photos on the about page */
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.75rem 0 0;
+}
+.photos figure { margin: 0; }
+.photos img,
+.photos .ph {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid var(--fg);
+  padding: 4px;
+}
+.photos .ph {
+  display: grid;
+  place-items: center;
+  font: .75rem var(--mono);
+  color: var(--muted);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 6px, rgba(0, 0, 0, .035) 6px 12px)
+    #fff content-box;
+}
+.photos figcaption {
+  font: .75rem/1.4 var(--mono);
+  color: var(--muted);
+  margin-top: .4rem;
+}
+
+/* blog post */
+.post p { margin-bottom: 1.1rem; }
+
+.soon {
+  font: .72rem/1 var(--mono);
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  padding: .1rem .3rem;
+  margin-left: .35rem;
+  vertical-align: middle;
+}
+
+footer {
+  border-top: 1px dashed var(--rule);
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  font: .75rem/1.6 var(--mono);
+  color: var(--muted);
+}
+footer p { margin: 0; }
+
+@media (max-width: 420px) {
+  body { font-size: 16px; }
+  main { padding-top: 2.5rem; }
+  .kv { grid-template-columns: 1fr; gap: 0; }
+  .kv dd { margin-bottom: .6rem; }
+  .tiles > li { padding: .45rem .5rem .5rem; }
+}

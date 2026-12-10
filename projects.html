@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects &middot; Huy Huynh</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <nav class="crumbs" id="top"><a href="index.html#projects">&larr; back</a> / projects</nav>
+
+  <h1>Projects</h1>
+  <p class="tagline">things I've built, run, or contributed to</p>
+
+  <section>
+    <article class="entry">
+      <div class="row"><h3>Market Data Engine</h3><span class="when">personal</span></div>
+      <div class="sub">a low-latency nasdaq itch feed handler</div>
+      <ul class="bullets">
+        <li>Parsed 294M Nasdaq ITCH messages at 113M msgs/sec using mmap and streamed them over UDP multicast with 0 drops.</li>
+        <li>Made order book replay 7.5x faster (726 to 96 ns/msg) with a custom open-addressing hash table and an array price ladder.</li>
+        <li>Cut p99 packet-to-book latency 3.4x (84 to 24 &micro;s) by replacing a mutex queue with a lock-free SPSC ring buffer.</li>
+      </ul>
+      <p class="stack">c++20 &middot; linux &middot; udp multicast &middot; cmake &middot; googletest</p>
+      <p class="links"><a href="https://github.com/baohuy1303/market-data-engine" target="_blank" rel="noopener">source</a></p>
+    </article>
+
+    <article class="entry">
+      <div class="row"><h3>Real-time AI Telemetry @ <a href="https://hemut.com/" target="_blank" rel="noopener">Hemut (YC X25)</a></h3><span class="when">go</span></div>
+      <div class="sub">tracks every developer's ai usage and spend, live</div>
+      <ul class="bullets">
+        <li>Drove AI efficiency for 100+ engineers by building a real-time Go observability tool that tracks each developer's AI usage and spend.</li>
+        <li>Removed PostgreSQL, GitHub GraphQL, and Slack bottlenecks by streaming real-time gRPC telemetry into a Kafka pipeline.</li>
+        <li>Architected the Kubernetes networking pipeline, sustaining 15k+ OTLP events/sec at 58ms p99 in a 600-engineer load test.</li>
+      </ul>
+      <p class="stack">go &middot; kafka &middot; kubernetes &middot; helm &middot; grpc &middot; redis</p>
+    </article>
+
+    <article class="entry">
+      <div class="row"><h3>Kubernetes Minikube</h3><span class="when">open source</span></div>
+      <div class="sub">run kubernetes locally &middot; 31.9k stars</div>
+      <ul class="bullets">
+        <li>Resolved a 6-hour pipeline stall across 70 concurrent workflows to make Minikube's CI/CD more reliable.</li>
+        <li>Automated workflow scheduling with an adaptive Go CLI that pulls historical metrics to adjust step timing.</li>
+      </ul>
+      <p class="stack">go &middot; yaml &middot; docker &middot; bash</p>
+      <p class="links"><a href="https://github.com/kubernetes/minikube" target="_blank" rel="noopener">repo</a></p>
+    </article>
+
+    <article class="entry">
+      <div class="row"><h3>Docere</h3><span class="when">Apr 2026 &ndash; now</span></div>
+      <div class="sub">founding engineer &middot; an ai tutor inside school lms platforms, built with friends</div>
+      <ul class="bullets">
+        <li>Built the backend of an LMS-integrated adaptive AI tutor used by 21,000+ engineers and students, on a team of 3.</li>
+        <li>Brought it to 2 institutions with a multi-tenant Canvas LMS adapter, and fixed 4 failing CI jobs along the way.</li>
+      </ul>
+      <p class="stack">python &middot; langgraph &middot; docker &middot; sqlalchemy &middot; qdrant &middot; react &middot; typescript</p>
+      <p class="links"><a href="https://docere.app" target="_blank" rel="noopener">docere.app</a></p>
+    </article>
+
+    <article class="entry">
+      <div class="row"><h3>Truman TA Office Hours Queue</h3><span class="when">live</span></div>
+      <div class="sub">book a spot with your ta and get pinged when it's your turn</div>
+      <ul class="bullets">
+        <li>Replaced TA setup and out-of-order calls for 110+ students in 3 courses with a real-time C# queue and live wait times.</li>
+        <li>Deployed to Azure App Service and Azure SQL with Terraform, GitHub Actions CI/CD, and Key Vault via Managed Identity.</li>
+      </ul>
+      <p class="stack">c# &middot; asp.net core &middot; signalr &middot; azure &middot; terraform &middot; react &middot; sql</p>
+      <p class="links"><a href="https://ohq.hbhuy.me" target="_blank" rel="noopener">ohq.hbhuy.me</a> &middot; <a href="https://github.com/baohuy1303/office-hour-queue-public" target="_blank" rel="noopener">source</a></p>
+    </article>
+
+    <article class="entry" id="trustudy">
+      <div class="row"><h3>TruStudy</h3><span class="when">2026</span></div>
+      <div class="sub">winner ($1,400), boeing truhacks 2026 &middot; built in 48 hours</div>
+      <ul class="bullets">
+        <li>Built 5 AI agents that automate LMS assignments with no manual downloads or input, plus to-do lists and Google Calendar syncs.</li>
+        <li>Engineered a RAG pipeline with LangGraph routing and ChromaDB retrieval to build dynamic context windows.</li>
+        <li>Cut search time by ~4+ hours per session by extracting only assignment-relevant content from PDFs, images, and video, with cached reuse.</li>
+      </ul>
+      <p class="stack">python &middot; langchain &middot; fastapi &middot; playwright &middot; react</p>
+    </article>
+
+    <article class="entry">
+      <div class="row"><h3>Homelab</h3><span class="when">ongoing</span></div>
+      <div class="sub">self-hosted cloud, local ai, and a security camera</div>
+      <ul class="bullets">
+        <li>Saves $540/yr in subscriptions by self-hosting a 5TB Nextcloud drive, local LLMs, and a Raspberry Pi 5 security camera.</li>
+        <li>3 nodes with zero open ports via Tailscale and AdGuard DNS, with 60-second outage alerts in Uptime Kuma.</li>
+      </ul>
+      <p class="stack">docker &middot; linux &middot; tailscale &middot; caddy &middot; prometheus &middot; grafana &middot; ollama</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Earlier</h2>
+
+    <article class="entry">
+      <div class="row"><h3>FIFA Online Price Watcher</h3><span class="when">high school</span></div>
+      <div class="sub">the first thing I built that other people used</div>
+      <ul class="bullets">
+        <li>Noticed player prices moved on the Korean server before the Vietnamese one, so I built a VPN and RSS pipeline to catch the moves early.</li>
+        <li>Ran it for my friends.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <div class="row"><h3>Game Dev Channel &amp; Games</h3><span class="when">2019 &ndash; 2022</span></div>
+      <div class="sub">unity &amp; c# tutorials on youtube, plus my own games</div>
+      <ul class="bullets">
+        <li>30+ Unity and C# tutorials with 88K+ views, 700+ subscribers, and a Discord of about 100 people.</li>
+        <li>Published my own games on itch.io.</li>
+      </ul>
+      <p class="stack">c# &middot; unity</p>
+      <p class="links">links on request</p>
+    </article>
+  </section>
+
+  <footer>
+    <p><a href="index.html#projects">&larr; back home</a></p>
+  </footer>
+
+</main>
+
+<!-- floating back-to-top: shows up after the first screen, css only -->
+<div class="fab-track"><a class="fab" href="#top">&uarr; top</a></div>
+</body>
+</html>
