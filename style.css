@@ -69,12 +69,40 @@ h3 {
   margin: 0 0 2rem;
 }
 
+/* home page header: photo on the left, name / tagline / section links beside it */
+.masthead {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "pic name"
+    "pic tag"
+    "pic nav";
+  column-gap: 1.1rem;
+  align-items: center;
+  margin: 0 0 2.25rem;
+}
+.masthead h1 { grid-area: name; margin: 0 0 .15rem; }
+.masthead .tagline { grid-area: tag; margin: 0 0 .3rem; }
+.masthead .toc { grid-area: nav; }
+
+/* looks like a small photo print, same frame as the about page photos */
+.avatar {
+  grid-area: pic;
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid var(--fg);
+  padding: 3px;
+  box-sizing: content-box;
+}
+
 /* home page section links, under the name */
-header .tagline { margin-bottom: .6rem; }
 .toc {
   font: .85rem/1.7 var(--mono);
   color: var(--muted);
-  margin: 0 0 2.25rem;
+  margin: 0;
 }
 
 /* jump links land with a little breathing room */
@@ -91,7 +119,8 @@ body { position: relative; }
   position: absolute;
   top: 120vh;
   bottom: 0;
-  right: 1rem;
+  /* sits just right of the text column; on narrow screens, the right edge */
+  left: min(calc(50% + 17rem + 1rem), calc(100% - 4.6rem));
   pointer-events: none;
 }
 .fab {
@@ -274,6 +303,38 @@ section + section {
   color: var(--muted);
   margin-top: .4rem;
 }
+section > h2 + .photos { margin-top: 0; }
+/* the wide group photo takes a whole row */
+.photos .wide { grid-column: 1 / -1; }
+.photos .wide img { aspect-ratio: 2 / 1; }
+.photos .natural img { aspect-ratio: auto; height: auto; }
+
+/* folded extra photos */
+.more-photos { margin-top: 1.25rem; }
+.more-photos summary {
+  font: .85rem var(--mono);
+  color: var(--link);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.more-photos[open] summary { margin-bottom: 1rem; }
+.more-photos .photos { margin-top: 0; }
+
+/* screenshot inside a project entry */
+.shot { margin: .75rem 0 0; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--fg);
+  padding: 4px;
+}
+.shot figcaption {
+  font: .75rem/1.4 var(--mono);
+  color: var(--muted);
+  margin-top: .4rem;
+}
 
 /* blog post */
 .post p { margin-bottom: 1.1rem; }
@@ -302,4 +363,16 @@ footer p { margin: 0; }
   .kv { grid-template-columns: 1fr; gap: 0; }
   .kv dd { margin-bottom: .6rem; }
   .tiles > li { padding: .45rem .5rem .5rem; }
+
+  /* on phones the section links get the full width under the photo */
+  .masthead {
+    grid-template-areas:
+      "pic name"
+      "pic tag"
+      "nav nav";
+    column-gap: .9rem;
+  }
+  .masthead .toc { margin-top: .6rem; }
+  .avatar { width: 60px; height: 60px; }
+  .masthead h1 { font-size: 1.5rem; }
 }
