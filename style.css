@@ -105,6 +105,27 @@ h3 {
   margin: 0;
 }
 
+/* home page section labels get a small pixel icon (18px drawings with a 2px outline, shown at 22px) */
+main > section[id] > h2 {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+main > section[id] > h2::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+}
+#about > h2::before      { background-image: url(images/icons/ocarina.svg); }
+#experience > h2::before { background-image: url(images/icons/orb.svg); }
+#projects > h2::before   { background-image: url(images/icons/block.svg); }
+#activities > h2::before { background-image: url(images/icons/volleyball.svg); }
+#interests > h2::before  { background-image: url(images/icons/gem.svg); }
+#favorites > h2::before  { background-image: url(images/icons/heart.svg); }
+
 /* jump links land with a little breathing room */
 section[id] { scroll-margin-top: 1.25rem; }
 #top { scroll-margin-top: 4rem; }
@@ -244,6 +265,28 @@ section + section {
   color: var(--muted);
   margin: 0 0 2.5rem;
 }
+
+/* company logos: small square "prints" beside the name, same frame as the headshot */
+.has-logo {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: .85rem;
+  align-items: center;
+}
+.has-logo > .logo {
+  grid-row: 1 / span 2;
+  display: block;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border: 1px solid var(--fg);
+  padding: 2px;
+  box-sizing: border-box;
+}
+.has-logo > .row,
+.has-logo > .sub { grid-column: 2; }
+/* bullets and stack lines on the experience page use the full width */
+.has-logo > :not(.logo):not(.row):not(.sub) { grid-column: 1 / -1; }
 
 .entry { padding: 1.25rem 0; }
 .entry + .entry { border-top: 1px dotted var(--rule); }
